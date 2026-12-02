@@ -93,17 +93,7 @@ function drawSunMoon(ctx, world, view) {
     ctx.lineTo(beamX - 70, 640);
     ctx.closePath();
     ctx.fill();
-    // The moon, with its phase: full moons are drawn whole and bright.
-    ctx.fillStyle = world.night.full ? '#fdf6d8' : '#e8e2c8';
-    ctx.beginPath(); ctx.arc(mx, my, world.night.full ? 30 : 24, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(190,180,140,0.5)';
-    ctx.beginPath(); ctx.arc(mx - 8, my - 5, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(mx + 9, my + 8, 4, 0, Math.PI * 2); ctx.fill();
-    // The storm cloud that steals the moon.
-    if (world.night.coverSpan > 0) {
-      const cx = 190 + ((world.night.coverStart + world.night.coverSpan / 2)) * 660 + Math.sin(t * 9) * 6;
-      drawCloud(ctx, cx, my - 6, 1.25, '#2c3247');
-    }
+    // The moon disc itself is drawn later, over the beds (see drawMoonDisc).
   } else if (world.phase === PHASE_DAY) {
     const t = view.dayFrac;
     const sx = 150 + t * 700;
@@ -125,6 +115,25 @@ function drawCloud(ctx, x, y, s, color) {
   ctx.arc(x - 25 * s, y + 5 * s, 15 * s, 0, Math.PI * 2);
   ctx.arc(x + 2 * s, y + 9 * s, 18 * s, 0, Math.PI * 2);
   ctx.fill();
+}
+
+/** The moon and its thief, drawn over the beds so the night's star is never hidden. */
+function drawMoonDisc(ctx, world) {
+  if (world.phase !== PHASE_NIGHT || !world.night) return;
+  const t = world.night.t;
+  const mx = 190 + t * 660;
+  const my = 208 - Math.sin(t * Math.PI) * 52;
+  ctx.fillStyle = 'rgba(253,246,216,0.18)';
+  ctx.beginPath(); ctx.arc(mx, my, (world.night.full ? 30 : 24) + 13, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = world.night.full ? '#fdf6d8' : '#e8e2c8';
+  ctx.beginPath(); ctx.arc(mx, my, world.night.full ? 30 : 24, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(190,180,140,0.5)';
+  ctx.beginPath(); ctx.arc(mx - 8, my - 5, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(mx + 9, my + 8, 4, 0, Math.PI * 2); ctx.fill();
+  if (world.night.coverSpan > 0) {
+    const cx = 190 + (world.night.coverStart + world.night.coverSpan / 2) * 660 + Math.sin(t * 9) * 6;
+    drawCloud(ctx, cx, my - 4, 1.3, '#2c3247');
+  }
 }
 
 function drawHeader(ctx, world) {
@@ -577,6 +586,7 @@ export function drawWorld(ctx, world, view, effects) {
   drawWell(ctx);
   drawGardener(ctx, world, view);
   drawPanel(ctx, world, view);
+  drawMoonDisc(ctx, world);
   drawHeader(ctx, world);
   if (effects) effects.draw(ctx);
   drawMessage(ctx, world);
