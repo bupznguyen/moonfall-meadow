@@ -79,11 +79,11 @@ function drawSunMoon(ctx, world, view) {
   if (night && world.night) {
     const t = world.night.t;
     const mx = 190 + t * 660;
-    const my = 168 - Math.sin(t * Math.PI) * 60;
+    const my = 208 - Math.sin(t * Math.PI) * 52;
     // Moonbeam: a soft cone from the moon to the column it is passing.
     const beamX = GRID.x + t * (GRID.cols * (GRID.w + GRID.gapX));
     const grad = ctx.createLinearGradient(mx, my, beamX, 420);
-    grad.addColorStop(0, 'rgba(245,238,200,0.30)');
+    grad.addColorStop(0, 'rgba(245,238,200,0.38)');
     grad.addColorStop(1, 'rgba(245,238,200,0.02)');
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -515,7 +515,7 @@ function drawMessage(ctx, world) {
 }
 
 function drawTitle(ctx, world) {
-  ctx.fillStyle = 'rgba(16,14,38,0.45)';
+  ctx.fillStyle = 'rgba(16,14,38,0.40)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fdf6d8';
