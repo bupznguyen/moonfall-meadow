@@ -1,0 +1,46 @@
+/* Page frame for Moonfall Meadow: the game itself is all canvas. */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #101736;
+  min-height: 100vh;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 8px 10px;
+  box-sizing: border-box;
+}
+
+canvas#game {
+  width: min(1280px, 98vw);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+  background: #1d2a52;
+  cursor: pointer;
+}
+
+.hint {
+  color: #8fa0d8;
+  font: 14px Georgia, serif;
+  margin: 10px 0 0;
+}
+
+/* Screenshot mode (?shot=…): the canvas fills the window exactly, so the
+   maker's screenshots are full-frame renders of the game and nothing else. */
+body.shot main {
+  padding: 0;
+}
+
+body.shot canvas#game {
+  width: 1280px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.shot .hint {
+  display: none;
+}
